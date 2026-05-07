@@ -1,0 +1,42 @@
+#!/bin/bash
+#PBS -j oe
+#PBS -k oed
+#PBS -N cloud_inpainting_baseline
+#PBS -l walltime=48:00:00
+#PBS -l select=1:ncpus=8:mem=64gb:ngpus=1
+#PBS -q auto_free
+
+# Move to the directory where the job was submitted
+cd $PBS_O_WORKDIR
+
+# Create a temporary directory for the job
+mkdir -p $PBS_O_WORKDIR/pct_${PBS_JOBID}
+
+# Standard HPC environment setup
+source /app1/ebenv
+source ~/.bashrc
+module purge
+
+# --- MODULE LOADING ---
+# NOTE: Using the version from your template, but we need PyTorch.
+# Ensure your environment or these modules include torch/torchvision/scikit-image.
+module load Python-bundle/3.10.4-foss-2022a
+module load SciPy-bundle/2022.05-foss-2022a
+
+# --- ENVIRONMENT SELECTION ---
+# Replace <venv> with the actual path to your virtual environment
+# e.g., source ~/envs/ee4115/bin/activate
+source /scratch/e1121887/venv/bin/activate
+
+# --- ENVIRONMENT TUNING ---
+# Ensure wandb and protobuf don't conflict
+export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
+
+# --- EXECUTION ---
+# Run the baseline driver which handles both training and evaluation
+# Output and errors will be captured in the output/error files specified below
+python train_baseline.py > output_$PBS_JOBID 2> error_$PBS_JOBID
+
+# Cleanup
+deactivate
+rm -rf $PBS_O_WORKDIR/pct_${PBS_JOBID}

@@ -1,0 +1,37 @@
+# Datasets
+38-Cloud/
+QXSLAB_SAROPT/
+clouds/
+A0272484X/
+
+# Model Checkpoints & Logs
+checkpoints/
+
+# Generated outputs
+evaluation_samples/
+
+# Python & Environment
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+anaconda_projects/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+.virtual_documents/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
